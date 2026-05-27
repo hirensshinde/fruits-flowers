@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloom & Grove</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #2d6a4f;
+      --light-green: #52b788;
+      --cream: #fefae0;
+      --peach: #f4a261;
+      --rose: #e76f51;
+      --lavender: #c77dff;
+      --yellow: #ffd166;
+      --text: #1b1b1b;
+      --muted: #6b7280;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background-color: var(--cream);
+      color: var(--text);
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--green);
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--peach);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: var(--green);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+      background: linear-gradient(135deg, #d8f3dc 0%, #fefae0 60%, #ffe8d6 100%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--light-green);
+      color: white;
+      font-size: 0.75rem;
+      font-family: Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 1.15;
+      color: var(--green);
+      max-width: 720px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero p {
+      margin-top: 1.2rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero-btns {
+      margin-top: 2.2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #1b4332;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--green);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .hero-emojis {
+      margin-top: 3.5rem;
+      font-size: 3rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--green);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      margin-top: 0.5rem;
+    }
+
+    /* ── Flowers ── */
+    #flowers {
+      padding: 5rem 5%;
+      background: white;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+
+    .card-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .card .price {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--rose);
+    }
+
+    /* ── Fruits ── */
+    #fruits {
+      padding: 5rem 5%;
+      background: linear-gradient(180deg, #fefae0 0%, #d8f3dc 100%);
+    }
+
+    /* ── Features ── */
+    #about {
+      padding: 5rem 5%;
+      background: white;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .feature h4 {
+      font-size: 1rem;
+      color: var(--green);
+      margin-bottom: 0.3rem;
+    }
+
+    .feature p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── Banner ── */
+    .banner {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 4rem 5%;
+    }
+
+    .banner h2 {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .banner p {
+      font-family: Arial, sans-serif;
+      opacity: 0.85;
+      margin-bottom: 1.8rem;
+    }
+
+    .banner .btn-primary {
+      background: var(--peach);
+      color: white;
+    }
+
+    .banner .btn-primary:hover {
+      background: var(--rose);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #1b1b1b;
+      color: #9ca3af;
+      text-align: center;
+      padding: 2rem 5%;
+      font-family: Arial, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    footer span {
+      color: var(--light-green);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="logo">Bloom <span>&</span> Grove</div>
+    <ul>
+      <li><a href="#flowers">Flowers</a></li>
+      <li><a href="#fruits">Fruits</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="hero-badge">Fresh · Natural · Beautiful</span>
+    <h1>Nature's Finest <em>Fruits</em> &amp; <em>Flowers</em></h1>
+    <p>Handpicked blooms and sun-ripened fruits, delivered fresh from local farms to your doorstep every day.</p>
+    <div class="hero-btns">
+      <a href="#flowers" class="btn-primary">Shop Flowers</a>
+      <a href="#fruits" class="btn-outline">Shop Fruits</a>
+    </div>
+    <div class="hero-emojis">🌸 🍓 🌻 🍊 🌹 🍇 🌺 🍋</div>
+  </section>
+
+  <!-- Flowers -->
+  <section id="flowers">
+    <div class="section-header">
+      <h2>Fresh Flowers</h2>
+      <p>Elegant blooms for every occasion</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-emoji">🌹</span>
+        <h3>Red Roses</h3>
+        <p>Classic, velvety red roses — the timeless symbol of love and passion.</p>
+        <div class="price">$12 / dozen</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🌻</span>
+        <h3>Sunflowers</h3>
+        <p>Bright, cheerful sunflowers that bring sunshine into any room.</p>
+        <div class="price">$8 / bunch</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🌸</span>
+        <h3>Cherry Blossom</h3>
+        <p>Delicate pink blossoms, soft and fragrant — a Japanese classic.</p>
+        <div class="price">$15 / bouquet</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">💜</span>
+        <h3>Lavender</h3>
+        <p>Aromatic lavender bundles with a calming, soothing fragrance.</p>
+        <div class="price">$10 / bundle</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🌺</span>
+        <h3>Hibiscus</h3>
+        <p>Vibrant tropical blooms in shades of red, pink, and orange.</p>
+        <div class="price">$9 / bunch</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🌼</span>
+        <h3>Daisies</h3>
+        <p>Simple and sweet white daisies — the embodiment of freshness.</p>
+        <div class="price">$6 / bunch</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fruits -->
+  <section id="fruits">
+    <div class="section-header">
+      <h2>Farm Fresh Fruits</h2>
+      <p>Seasonal, organic, and bursting with flavour</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-emoji">🍓</span>
+        <h3>Strawberries</h3>
+        <p>Plump, juicy strawberries picked at peak ripeness — sweet and fragrant.</p>
+        <div class="price">$5 / punnet</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🍊</span>
+        <h3>Oranges</h3>
+        <p>Freshly squeezed sunburst — tangy, sweet, and full of vitamin C.</p>
+        <div class="price">$4 / kg</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🍇</span>
+        <h3>Grapes</h3>
+        <p>Seedless green and purple grapes, perfectly sweet and crisp.</p>
+        <div class="price">$6 / kg</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🍋</span>
+        <h3>Lemons</h3>
+        <p>Zesty, aromatic lemons ideal for cooking, baking, or fresh lemonade.</p>
+        <div class="price">$3 / bag</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🍑</span>
+        <h3>Peaches</h3>
+        <p>Velvety peaches with a honey-sweet flesh — a summer favourite.</p>
+        <div class="price">$5 / kg</div>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🥭</span>
+        <h3>Mangoes</h3>
+        <p>Rich, tropical Alphonso mangoes — the king of fruits.</p>
+        <div class="price">$8 / kg</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Features -->
+  <section id="about">
+    <div class="section-header">
+      <h2>Why Choose Us</h2>
+      <p>We care about freshness, quality, and sustainability</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <span class="feature-icon">🌿</span>
+        <div>
+          <h4>Locally Sourced</h4>
+          <p>We partner with local farms within 50 km to ensure freshness and support our community.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🚚</span>
+        <div>
+          <h4>Same-Day Delivery</h4>
+          <p>Order before noon and receive your blooms and fruits the very same day.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">♻️</span>
+        <div>
+          <h4>Eco Packaging</h4>
+          <p>All packaging is 100% compostable or recyclable — kind to you and the planet.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">✅</span>
+        <div>
+          <h4>Quality Guaranteed</h4>
+          <p>Not happy? We'll replace or refund — no questions asked. Your satisfaction is our promise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="banner" id="contact">
+    <h2>Ready to brighten someone's day?</h2>
+    <p>Order fresh flowers or fruits today and we'll deliver happiness to your door.</p>
+    <a href="mailto:hello@bloomandgrove.com" class="btn-primary">Get in Touch</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 <span>Bloom & Grove</span> — Fresh from farm to your heart. 🌸</p>
+  </footer>
+
+</body>
+</html>
